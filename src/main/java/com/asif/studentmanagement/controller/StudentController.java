@@ -65,6 +65,7 @@ public class StudentController {
             return "student-form";
         }
 
+        boolean isNewStudent = student.getId() == null;
         try {
             repository.save(student);
         } catch (DataIntegrityViolationException ex) {
@@ -74,7 +75,7 @@ public class StudentController {
         }
 
         redirectAttributes.addFlashAttribute("successMessage",
-                student.getId() == null ? "Student added successfully." : "Student updated successfully.");
+                isNewStudent ? "Student added successfully." : "Student updated successfully.");
         return "redirect:/";
     }
 
