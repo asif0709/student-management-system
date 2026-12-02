@@ -1,1 +1,62 @@
-<!DOCTYPE html><html lang="en" xmlns:th="http://www.thymeleaf.org"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Student Form</title><link rel="stylesheet" href="/style.css"></head><body><main class="form"><h1 th:text="${student.id == null ? 'Add Student' : 'Edit Student'}"></h1><form th:action="@{/students/save}" th:object="${student}" method="post"><input type="hidden" th:field="*{id}"><label>Name</label><input th:field="*{name}" required><label>Email</label><input type="email" th:field="*{email}" required><label>Course</label><input th:field="*{course}" required><label>Year</label><input type="number" th:field="*{year}" min="1" max="6" required><button>Save Student</button> <a href="/">Cancel</a></form></main></body></html>
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${formTitle} + ' | CampusDesk'">Student Form</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main class="form-shell">
+    <a class="back-link" href="/">← Back to directory</a>
+    <section class="form-card">
+        <p class="eyebrow">STUDENT RECORD</p>
+        <h1 th:text="${formTitle}">Add Student</h1>
+        <p class="subtitle">Enter the student details below.</p>
+
+        <form th:action="@{/students/save}" th:object="${student}" method="post" novalidate>
+            <input type="hidden" th:field="*{id}">
+
+            <div class="field">
+                <label for="name">Full name</label>
+                <input id="name" type="text" th:field="*{name}" placeholder="e.g. Asha Kumar"
+                       autocomplete="name" required>
+                <small class="field-error" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></small>
+            </div>
+
+            <div class="field">
+                <label for="email">Email address</label>
+                <input id="email" type="email" th:field="*{email}" placeholder="student@example.com"
+                       autocomplete="email" required>
+                <small class="field-error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></small>
+            </div>
+
+            <div class="field">
+                <label for="course">Course</label>
+                <input id="course" type="text" th:field="*{course}" placeholder="e.g. Computer Science" required>
+                <small class="field-error" th:if="${#fields.hasErrors('course')}" th:errors="*{course}"></small>
+            </div>
+
+            <div class="field">
+                <label for="year">Academic year</label>
+                <select id="year" th:field="*{year}" required>
+                    <option value="">Select academic year</option>
+                    <option value="1">Year 1</option>
+                    <option value="2">Year 2</option>
+                    <option value="3">Year 3</option>
+                    <option value="4">Year 4</option>
+                    <option value="5">Year 5</option>
+                    <option value="6">Year 6</option>
+                </select>
+                <small class="field-error" th:if="${#fields.hasErrors('year')}" th:errors="*{year}"></small>
+            </div>
+
+            <div class="form-actions">
+                <button class="button button-primary" type="submit">Save student</button>
+                <a class="button button-light" href="/">Cancel</a>
+            </div>
+        </form>
+    </section>
+</main>
+</body>
+</html>
