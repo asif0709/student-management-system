@@ -1,47 +1,82 @@
 # CampusDesk — Student Management System
 
-Responsive student-record web application built with Java 17, Spring Boot 3.5.6, Spring MVC, Thymeleaf, Spring Data JPA, Hibernate, and MySQL.
+A responsive student-record management web application built with Java 17, Spring Boot 3.5.6, Spring MVC, Thymeleaf, Spring Data JPA, Hibernate, and MySQL 8.
 
 ## Features
-- Add, view, edit, and delete student records
-- Search by name, email, or course
-- Server-side validation for required fields, email format, and academic year
+
+- Create, view, edit, and delete student records
+- Search students by name, email address, or course
+- Server-side form validation
 - Duplicate email protection
-- Dashboard with total registered students and matching search results
-- Responsive directory and add/edit forms
-- Environment-based database credentials
+- Dashboard showing total students and filtered result count
+- Responsive student directory and add/edit form
+- Environment-based database configuration (no credentials committed)
 
-## Run locally (Windows PowerShell / VS Code)
-1. Install JDK 17+, Maven, and MySQL 8.
-2. In a MySQL command-line session, run \`sql/create-database.sql\`. Replace \`CHANGE_THIS_PASSWORD\` with a strong private password before running it.
-3. In PowerShell at the project root, configure:
+## Technology stack
 
-\`\`\`powershell
-$env:DB_URL = "jdbc:mysql://localhost:3306/student_management?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC"
-$env:DB_USERNAME = "student_app"
-$secure = Read-Host "Enter student_app password" -AsSecureString
-$ptr = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($secure)
-try { $env:DB_PASSWORD = [Runtime.InteropServices.Marshal]::PtrToStringBSTR($ptr) }
-finally { [Runtime.InteropServices.Marshal]::ZeroFreeBSTR($ptr) }
-\`\`\`
+| Layer | Technology |
+|---|---|
+| Language | Java 17 |
+| Backend | Spring Boot 3.5.6, Spring MVC |
+| UI | Thymeleaf, HTML, CSS |
+| Persistence | Spring Data JPA, Hibernate |
+| Database | MySQL 8 |
+| Build | Maven |
 
-4. Run \`mvn clean package\` and \`mvn spring-boot:run\`.
-5. Open http://localhost:8080.
+## Prerequisites
 
-## Routes
+- JDK 17 or later
+- Apache Maven
+- MySQL Server 8
+
+## Run locally (Windows PowerShell)
+
+1. Clone the repository and open its folder:
+
+   ```powershell
+   git clone https://github.com/asif0709/student-management-system.git
+   cd student-management-system
+   ```
+
+2. Create the database and application user. Open MySQL as an administrator and run the SQL in `sql/create-database.sql`. **Before running it, replace `CHANGE_THIS_PASSWORD` in that file with a strong private password of your own.**
+
+3. In the project-root PowerShell terminal, configure the connection. Enter the same password you chose in the SQL script when prompted:
+
+   ```powershell
+   $env:DB_URL = "jdbc:mysql://localhost:3306/student_management?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC"
+   $env:DB_USERNAME = "student_app"
+   $secure = Read-Host "Enter student_app password" -AsSecureString
+   $ptr = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($secure)
+   try { $env:DB_PASSWORD = [Runtime.InteropServices.Marshal]::PtrToStringBSTR($ptr) }
+   finally { [Runtime.InteropServices.Marshal]::ZeroFreeBSTR($ptr) }
+   ```
+
+4. Start the application:
+
+   ```powershell
+   mvn spring-boot:run
+   ```
+
+5. Open [http://localhost:8080](http://localhost:8080). The directory is also available at `/students`.
+
+## Main routes
+
 | Method | Route | Purpose |
 |---|---|---|
-| GET | \`/\` | List students |
-| GET | \`/?keyword=asha\` | Search students |
-| GET | \`/students/new\` | Add form |
-| POST | \`/students/save\` | Create or update |
-| GET | \`/students/edit/{id}\` | Edit form |
-| POST | \`/students/delete/{id}\` | Delete record |
+| GET | `/` or `/students` | Student directory |
+| GET | `/?keyword=asha` | Search by name, email, or course |
+| GET | `/students/new` | Add-student form |
+| POST | `/students/save` | Create or update a student |
+| GET | `/students/edit/{id}` | Edit-student form |
+| POST | `/students/delete/{id}` | Delete a student |
 
 ## Configuration
-\`DB_URL\`, \`DB_USERNAME\`, \`DB_PASSWORD\`, and \`PORT\` are configurable environment variables. Hibernate \`ddl-auto=update\` is intended for this learning project; use schema migrations and a least-privilege database user for production.
 
-## Preview
-Open \`preview/dashboard-preview.html\` for a static visual preview with illustrative rows. The live application reads records from MySQL.
+The application reads `DB_URL`, `DB_USERNAME`, `DB_PASSWORD`, and `PORT` from environment variables. Never commit real credentials or production secrets.
 
-Author: **Shaik Asif** · https://github.com/asif0709
+Hibernate `ddl-auto=update` is used for this learning project. For production, use schema migrations, a least-privilege database account, and appropriate security controls.
+
+## Author
+
+**Shaik Asif**  
+GitHub: https://github.com/asif0709
